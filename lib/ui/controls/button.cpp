@@ -171,7 +171,7 @@ namespace {
               colorSpecFromRole(ColorRole::Primary, Style::disabledAlpha), clearColorSpec(),
               colorSpecFromRole(ColorRole::OnPrimary)
           ),
-          .selected = std::nullopt,
+          .selected = selectedState(),
       };
     }
 
@@ -641,7 +641,7 @@ void Button::resolveVisualStateColors(Color& targetBg, Color& targetBorder, Colo
     isHovered = true;
   }
   bool isPressed = m_enabled && (m_pressedVisual || pressed());
-  bool isSelected = m_enabled && m_selected;
+  bool isSelected = m_enabled && (m_selected || m_variant == ButtonVariant::TabActive);
 
   if (!m_enabled) {
     targetBg = resolveColorSpec(m_palette.disabled.bg);
